@@ -33,7 +33,24 @@ _WIN_KEY_SEQUENCES = {
     "D": b"\x1b[21~",  # F10
     "\x85": b"\x1b[23~",  # F11
     "\x86": b"\x1b[24~",  # F12
+    "\x0f": b"\x1b[Z",  # shift+tab
 }
+
+
+def windows_key_bytes(ch: str) -> bytes:
+    """Translate one ``msvcrt.getwch()`` character into terminal input bytes.
+
+    Windows consoles report the Backspace key as ``^H`` (0x08) and
+    Ctrl+Backspace as DEL (0x7f). VT terminals, and Microsoft Edit's input
+    parser, use the opposite: 0x7f is Backspace (delete one grapheme) and
+    ``^H`` is Ctrl+H (delete the previous word). Forwarding the console values
+    unchanged made Backspace delete whole words, so swap the two here.
+    """
+    if ch == "\x08":
+        return b"\x7f"
+    if ch == "\x7f":
+        return b"\x08"
+    return ch.encode("utf-8", "replace")
 
 
 class HostTerminal:
@@ -149,7 +166,7 @@ class HostTerminal:
                     continue
                 self.input_queue.put(seq)
             else:
-                self.input_queue.put(ch.encode("utf-8", "replace"))
+                self.input_queue.put(windows_key_bytes(ch))
 
     # -- POSIX -------------------------------------------------------------
 
