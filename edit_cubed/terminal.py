@@ -1,7 +1,7 @@
 """A small VT100/xterm terminal emulator.
 
 It consumes the byte stream that Microsoft Edit writes to its terminal and
-maintains a cell grid (characters plus 24-bit foreground/background colours)
+maintains a cell grid (characters plus 24-bit foreground/background colors)
 that the cube renderer samples as its texture.
 """
 
@@ -10,11 +10,11 @@ from __future__ import annotations
 import codecs
 import unicodedata
 
-#: Default colours for cells that do not carry an explicit SGR colour.
+#: Default colors for cells that do not carry an explicit SGR color.
 DEFAULT_FG = 0xD2D6E0
 DEFAULT_BG = 0x0B0B12
 
-#: xterm's 16 base colours.
+#: xterm's 16 base colors.
 BASE16 = (
     0x000000, 0xCD0000, 0x00CD00, 0xCDCD00, 0x0000EE, 0xCD00CD, 0x00CDCD, 0xE5E5E5,
     0x7F7F7F, 0xFF0000, 0x00FF00, 0xFFFF00, 0x5C5CFF, 0xFF00FF, 0x00FFFF, 0xFFFFFF,
@@ -22,7 +22,7 @@ BASE16 = (
 
 
 def palette256(idx: int) -> int:
-    """xterm 256-colour palette entry as 0xRRGGBB."""
+    """xterm 256-color palette entry as 0xRRGGBB."""
     if idx < 16:
         return BASE16[idx]
     if idx < 232:
@@ -726,7 +726,7 @@ class Terminal:
             elif code in (38, 48):
                 target = "fg" if code == 38 else "bg"
                 if len(sub) > 1:
-                    # Colon form: 38:5:n or 38:2:cs:r:g:b (colour space optional).
+                    # Colon form: 38:5:n or 38:2:cs:r:g:b (color space optional).
                     mode = sub[1]
                     if mode == 5 and len(sub) >= 3:
                         setattr(pen, f"{target}_idx", sub[2] & 0xFF)
@@ -734,7 +734,7 @@ class Terminal:
                     elif mode == 2 and len(sub) >= 3:
                         parts = sub[2:]
                         if len(parts) >= 4:
-                            parts = parts[1:]  # skip colour space id
+                            parts = parts[1:]  # skip color space id
                         if len(parts) >= 3:
                             setattr(pen, f"{target}_rgb", _rgb(parts[0], parts[1], parts[2]))
                             setattr(pen, f"{target}_idx", None)
@@ -760,7 +760,7 @@ def _rgb(r: int, g: int, b: int) -> int:
 
 
 def _osc_rgb(color: int) -> str:
-    """0xRRGGBB as the X11 'rgb:rrrr/gggg/bbbb' form used by OSC colour replies."""
+    """0xRRGGBB as the X11 'rgb:rrrr/gggg/bbbb' form used by OSC color replies."""
     r = (color >> 16) & 0xFF
     g = (color >> 8) & 0xFF
     b = color & 0xFF

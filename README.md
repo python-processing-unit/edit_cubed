@@ -14,7 +14,7 @@ on the cube, badly.
 
 One frame of a real session in a 120x40 terminal with the cube turned 45
 degrees: Microsoft Edit 2.0.0 running inside `edit_cubed`, its screen mapped
-onto the faces of the cube in 24-bit colour. Two faces meet at the near edge
+onto the faces of the cube in 24-bit color. Two faces meet at the near edge
 under the top face, the editor text is foreshortened onto them, and the cube
 keeps spinning.
 
@@ -90,11 +90,11 @@ flowchart LR
 - `edit_cubed/terminal.py` is a small VT100/xterm emulator (cursor movement,
   erase/insert/delete, scroll regions, alternate screen, SGR 16/256/truecolor,
   wide and combining characters, replies to device status, window size and OSC
-  colour queries) that turns that byte stream into a cell grid with colours.
+  color queries) that turns that byte stream into a cell grid with colors.
 - `edit_cubed/render.py` ray-casts a cube for every character cell of your
   terminal, samples the editor's cell grid as the texture on each face (text
   reads left to right on every face when that face looks at you), lights faces
-  with a directional light, shades their foreground and background colours,
+  with a directional light, shades their foreground and background colors,
   draws a dark star field behind, and encodes the frame as truecolor ANSI
   (`SGR 38;2 / 48;2`) with synchronized output markers.
 - `edit_cubed/app.py` wires it together: input forwarding, resize handling,
@@ -118,7 +118,7 @@ edit_cubed/            the Python package
   terminal.py          VT emulator -> cell grid
   render.py            cube ray caster + ANSI encoder
   payload.py           locates the bundled Microsoft Edit and holds its digests
-payload/               Microsoft Edit 2.0.0 binaries (unmodified) + its MIT licence
+payload/               Microsoft Edit 2.0.0 binaries (unmodified) + its MIT license
 tests/                 unittest suite and raw ConPTY capture fixtures
 tools/fetch_payload.py download/verify the Microsoft Edit payloads
 tools/make_fixtures.py re-record the raw output fixtures from real Edit
@@ -172,7 +172,7 @@ normal-integrity process.
 Use a bigger terminal window, lower `--speed`, or set `--screen` to something
 smaller than the face so the text is enlarged rather than sampled.
 
-**No colour / escape codes everywhere.** You need a truecolor terminal
+**No color / escape codes everywhere.** You need a truecolor terminal
 (Windows Terminal, modern conhost, most Linux terminals). If your console output
 code page garbles the box-drawing characters, `edit_cubed` already switches the
 Windows console output code page to UTF-8 for the duration of the session.

@@ -290,7 +290,7 @@ class RealEditOutputTests(unittest.TestCase):
         # Row 0 carries the menu bar with an accent background.
         bg0 = self.term.screen.bg[0][0]
         self.assertNotEqual(bg0, DEFAULT_BG)
-        # Text cells use the editor's foreground colour.
+        # Text cells use the editor's foreground color.
         fg_text = self.term.screen.fg[1][6]
         self.assertNotEqual(fg_text, bg0)
 

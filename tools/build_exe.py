@@ -3,7 +3,7 @@
     py -3.13 tools/build_exe.py
 
 Produces dist/edit_cubed.exe (Windows) or dist/edit_cubed (Linux) with the
-Microsoft Edit payload and its licence bundled inside.
+Microsoft Edit payload and its license bundled inside.
 """
 
 from __future__ import annotations

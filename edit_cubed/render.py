@@ -15,7 +15,7 @@ from .terminal import Terminal, char_width
 #: Cell height in units of cell width (most monospace terminals are about 1:2).
 CELL_ASPECT = 2.0
 
-#: Camera distance from the cube centre, in cube side lengths.
+#: Camera distance from the cube center, in cube side lengths.
 CAMERA_DISTANCE = 3.0
 
 #: Direction *towards* the light in world space (x right, y down, z into screen).
@@ -27,7 +27,7 @@ _LIGHT = tuple(v / _LIGHT_LEN for v in _LIGHT)
 AMBIENT = 0.34
 DIFFUSE = 0.78
 
-#: Background colours and star colour.
+#: Background colors and star color.
 BG_TOP = (5, 6, 12)
 BG_BOTTOM = (2, 3, 7)
 STAR_COLOR = (92, 104, 128)
@@ -379,7 +379,7 @@ class CubeRenderer:
 
 
 def encode_frame(chars: list[list[str]], fg: list[list[int]], bg: list[list[int]]) -> bytes:
-    """Encode a cell grid as truecolor ANSI: one cursor jump per row, colours memoised."""
+    """Encode a cell grid as truecolor ANSI: one cursor jump per row, colors memoized."""
     out: list[str] = ["\x1b[?2026h"]
     cache: dict[tuple[int, int], str] = {}
     rows = len(chars)

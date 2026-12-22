@@ -50,7 +50,7 @@ def _download(url: str) -> bytes:
 def _extract(asset_name: str, data: bytes) -> tuple[dict[str, bytes], dict[str, bytes]]:
     """Return ({basename: bytes} for the requested files, {name: bytes} for the license)."""
     wanted: dict[str, bytes] = {}
-    licence: dict[str, bytes] = {}
+    license: dict[str, bytes] = {}
     if asset_name.endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             for name in zf.namelist():
@@ -60,7 +60,7 @@ def _extract(asset_name: str, data: bytes) -> tuple[dict[str, bytes], dict[str, 
                 if base == "edit.exe":
                     wanted[base] = zf.read(name)
                 elif base == LICENSE_MEMBER:
-                    licence[base] = zf.read(name)
+                    license[base] = zf.read(name)
     else:
         with tarfile.open(fileobj=io.BytesIO(data)) as tf:
             for member in tf.getmembers():
@@ -70,8 +70,8 @@ def _extract(asset_name: str, data: bytes) -> tuple[dict[str, bytes], dict[str, 
                 if base == "edit":
                     wanted[base] = tf.extractfile(member).read()
                 elif base == LICENSE_MEMBER:
-                    licence[base] = tf.extractfile(member).read()
-    return wanted, licence
+                    license[base] = tf.extractfile(member).read()
+    return wanted, license
 
 
 def _atomic_write(path: str, data: bytes) -> None:
@@ -86,7 +86,7 @@ def fetch(target_name: str) -> None:
     asset = asset_tpl.format(v=MSEDIT_VERSION)
     url = BASE_URL.format(version=MSEDIT_VERSION, asset=asset)
     blob = _download(url)
-    files, licence = _extract(asset, blob)
+    files, license = _extract(asset, blob)
     data = files.get(member)
     if data is None:
         raise SystemExit(f"edit_cubed: {member!r} not found inside {asset}")
@@ -103,7 +103,7 @@ def fetch(target_name: str) -> None:
     if target_name.startswith("msedit-linux"):
         mode = os.stat(out_path).st_mode
         os.chmod(out_path, mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-    for lname, ldata in licence.items():
+    for lname, ldata in license.items():
         _atomic_write(os.path.join(out_dir, "LICENSE-edit.txt"), ldata)
         break
     print(f"  -> {out_path} ({len(data)} bytes, sha256 {digest[:16]}...)")
