@@ -24,5 +24,10 @@ dependencies = []
 [project.scripts]
 edit_cubed = "edit_cubed.app:main"
 
+[dependency-groups]
+# Only needed to build the single-file executable (tools/build_exe.py):
+#   uv run --group build python tools/build_exe.py
+build = ["pyinstaller>=6"]
+
 [tool.setuptools]
 packages = ["edit_cubed"]

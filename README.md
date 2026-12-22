@@ -32,27 +32,29 @@ cube has turned half way), which is half the joke.
 
 ## Quick start
 
-Requires Python 3.10 or newer and a terminal with truecolor support and
-ConPTY (Windows 10 1809+ or Windows Terminal) or a POSIX pseudo terminal
-(Linux, WSL).
+Requires a terminal with truecolor support and ConPTY (Windows 10 1809+ or
+Windows Terminal) or a POSIX pseudo terminal (Linux, WSL), plus Python 3.10 or
+newer. The checkout pins 3.13 in `.python-version` and uses
+[uv](https://docs.astral.sh/uv/) for its environment and lockfile.
 
 ```powershell
-# Windows, from a checkout
-py -3.13 -m edit_cubed                 # a scratch buffer
-py -3.13 -m edit_cubed README.md       # open files
-py -3.13 -m edit_cubed --screen 80x24 main.py
+uv sync                                # creates .venv (Python 3.13) and uv.lock
+uv run edit_cubed                      # a scratch buffer
+uv run edit_cubed README.md            # open files
+uv run edit_cubed --screen 80x24 main.py
 ```
 
 ```bash
 # Linux / WSL, from a checkout (needs the Linux payload: tools/fetch_payload.py --all)
-python3 -m edit_cubed main.py
+uv run edit_cubed main.py              # or python3 -m edit_cubed main.py
 ```
 
-You can also install the package (`pip install -e .`), which adds an
-`edit_cubed` console script, or build a single-file executable:
+Without uv, `py -3.13 -m edit_cubed` works from a checkout too, as does
+`pip install -e .`, which adds an `edit_cubed` console script. To build a
+single-file executable (PyInstaller lives in the optional `build` group):
 
 ```powershell
-py -3.13 tools/build_exe.py            # -> dist/edit_cubed.exe (payload bundled)
+uv run --group build python tools/build_exe.py   # -> dist/edit_cubed.exe
 ```
 
 ## Options
@@ -134,20 +136,24 @@ tools/fetch_payload.py download/verify the Microsoft Edit payloads
 tools/make_fixtures.py re-record the raw output fixtures from real Edit
 tools/build_exe.py     PyInstaller single-file build
 tools/launcher.py      entry point used by the build
+.python-version        interpreter uv creates the virtual environment with (3.13)
+uv.lock                locked install set for uv (the project and the build group)
 ```
 
 ## Development
 
 ```powershell
-py -3.13 -m unittest discover -s tests -t .     # 80 tests, no third-party deps
-py -3.13 tools/fetch_payload.py --all           # Windows + Linux payloads
-py -3.13 tools/make_fixtures.py                 # re-record Edit output fixtures (Windows)
-py -3.13 tools/build_exe.py                     # single-file executable in dist/
+uv run python -m unittest discover -s tests -t . # 80 tests, no third-party deps
+uv run python tools/fetch_payload.py --all       # Windows + Linux payloads
+uv run python tools/make_fixtures.py             # re-record Edit output fixtures (Windows)
+uv run --group build python tools/build_exe.py   # single-file executable in dist/
+uv lock --upgrade                                # refresh uv.lock
 ```
 
-On Linux or WSL, `python3 -m unittest discover -s tests -t .` runs the POSIX
-pseudo terminal tests instead of the ConPTY ones; either way 5 platform-specific
-tests are skipped.
+On Linux or WSL, `uv run python -m unittest discover -s tests -t .` (or plain
+`python3 -m unittest discover -s tests -t .`) runs the POSIX pseudo terminal
+tests instead of the ConPTY ones; either way 5 platform-specific tests are
+skipped.
 
 The tests cover the VT emulator (including parsing real captures of Microsoft
 Edit 2.0.0 recorded through ConPTY), the renderer (orientation of all six faces,
@@ -167,7 +173,7 @@ files. Check with `icacls payload\msedit-windows-x86_64.exe`; if you see a
 default label:
 
 ```powershell
-py -3.13 tools/fetch_payload.py
+uv run python tools/fetch_payload.py
 ```
 
 The same applies to the file you want to edit: it must be writable by a

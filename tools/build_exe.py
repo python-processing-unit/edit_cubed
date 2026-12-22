@@ -18,7 +18,11 @@ def main() -> int:
     try:
         import PyInstaller.__main__
     except ImportError:
-        print("edit_cubed: PyInstaller is required (python -m pip install pyinstaller)", file=sys.stderr)
+        print(
+            "edit_cubed: PyInstaller is required; run this through uv:\n"
+            "    uv run --group build python tools/build_exe.py",
+            file=sys.stderr,
+        )
         return 1
 
     payload_dir = os.path.join(ROOT, "payload")
