@@ -12,10 +12,12 @@ on the cube, badly.
 
 ![edit_cubed: Microsoft Edit rendered on a spinning 3D cube](docs/screenshot.png)
 
-One frame of a real session in a 120x40 terminal: Microsoft Edit 2.0.0 running
-inside `edit_cubed`, its screen mapped onto the faces of the cube in 24-bit
-colour. The cube spins; the top face shows the editor rotated with it (upside
-down when the cube has turned half way), which is half the joke.
+One frame of a real session in a 120x40 terminal with the cube turned 90
+degrees: Microsoft Edit 2.0.0 running inside `edit_cubed`, its screen mapped
+onto the faces of the cube in 24-bit colour. The side face looks at you, the
+top face shows the editor turned a quarter turn with the cube, and the cube
+keeps spinning (the top face goes upside down when the cube has turned half
+way), which is half the joke.
 
 ## Quick start
 
