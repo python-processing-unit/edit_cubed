@@ -24,6 +24,8 @@ class PosixPtySession:
         self._closed = False
         #: Called from the reader thread with each chunk of terminal output.
         self.on_output = None
+        #: Set if the output callback raised; the app loop re-raises it.
+        self.callback_error: BaseException | None = None
         self.output_eof = threading.Event()
         self._start(max(1, int(cols)), max(1, int(rows)), cwd, env)
 
@@ -75,12 +77,15 @@ class PosixPtySession:
                 if cb is not None:
                     try:
                         cb(chunk)
-                    except Exception:
-                        pass
+                    except BaseException as err:  # surfaced again by the app loop
+                        self.callback_error = err
+                        break
         finally:
             self.output_eof.set()
 
     def write(self, data: bytes) -> None:
+        if isinstance(data, str):
+            data = data.encode("utf-8")
         fd = self._master
         if not data or fd is None:
             return

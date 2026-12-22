@@ -183,6 +183,8 @@ class WinPtySession:
         self._closed = False
         #: Called from the reader thread with each chunk of terminal output.
         self.on_output = None
+        #: Set if the output callback raised; the app loop re-raises it.
+        self.callback_error: BaseException | None = None
         #: Set (thread safely enough for CPython) once the output pipe reaches EOF.
         self.output_eof = threading.Event()
         self._start()
@@ -283,14 +285,17 @@ class WinPtySession:
                 if cb is not None:
                     try:
                         cb(chunk)
-                    except Exception:
-                        pass
+                    except BaseException as err:  # surfaced again by the app loop
+                        self.callback_error = err
+                        break
         finally:
             self.output_eof.set()
 
     # -- io ----------------------------------------------------------------
 
     def write(self, data: bytes) -> None:
+        if isinstance(data, str):
+            data = data.encode("utf-8")
         if not data or self._in_write is None:
             return
         with self._lock:

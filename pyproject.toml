@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edit-cubed"
+version = "0.1.0"
+description = "Microsoft Edit rendered on a spinning 3D cube, for no reason."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "UNLICENSE" }
+authors = [{ name = "edit_cubed contributors" }]
+keywords = ["microsoft-edit", "editor", "cube", "terminal", "ansi", "joke"]
+classifiers = [
+    "License :: OSI Approved :: The Unlicense (Unlicense)",
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Terminals",
+]
+dependencies = []
+
+[project.scripts]
+edit_cubed = "edit_cubed.app:main"
+
+[tool.setuptools]
+packages = ["edit_cubed"]

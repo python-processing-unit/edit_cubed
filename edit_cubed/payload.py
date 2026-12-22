@@ -12,6 +12,12 @@ MSEDIT_VERSION = "2.0.0"
 _WINDOWS_NAME = "msedit-windows-x86_64.exe"
 _LINUX_NAME = "msedit-linux-x86_64"
 
+#: SHA-256 of the unmodified Microsoft Edit 2.0.0 release binaries.
+PAYLOAD_SHA256 = {
+    _WINDOWS_NAME: "a04779216412e551ee1de3b3506e45b2fbae71d4f201468161009c0de54387ad",
+    _LINUX_NAME: "ff7600a8ce7d4f4e8c1470461d04965e31933a1de1983c0223b27d01d3beca5d",
+}
+
 _X86_64 = {"x86_64", "amd64", "x64"}
 
 
@@ -53,3 +59,30 @@ def payload_path() -> str:
             "Run tools/fetch_payload.py to download it into payload/."
         )
     return path
+
+
+def payload_sha256(path: str) -> str:
+    """SHA-256 hex digest of a payload file."""
+    import hashlib
+
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 16), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def verify_payload(path: str | None = None) -> str:
+    """Check the payload against its recorded digest; returns the digest."""
+    if path is None:
+        path = payload_path()
+    name = os.path.basename(path)
+    expected = PAYLOAD_SHA256.get(name)
+    actual = payload_sha256(path)
+    if expected is not None and actual != expected:
+        raise PayloadError(
+            f"bundled Microsoft Edit payload has an unexpected digest: {path}\n"
+            f"expected {expected}\nactual   {actual}\n"
+            "Run tools/fetch_payload.py to re-download it."
+        )
+    return actual
