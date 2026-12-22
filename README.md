@@ -10,25 +10,12 @@ faces of a rotating, shaded cube drawn with truecolor ANSI blocks and characters
 in *your* terminal. All keys go straight to Edit, so you can actually edit files
 on the cube, badly.
 
-What it looks like (plain-text approximation of one frame; the real thing is
-24-bit colour with shading, and it spins):
+![edit_cubed: Microsoft Edit rendered on a spinning 3D cube](docs/screenshot.png)
 
-```text
-                                      .                  .
-    File  Edit  View  Help                    debuc_tide  │ 2  .
- 1 │ hello from edit_cubed                                        .
- 2 │ second line                                       █
- 3 │                                                   █
-   │                                                  ██
-   │                                                  █  .
-   │                                                  █
-   │                                                  █  *
-   │                                                 █
-   │                                                 █
-```
-
-The top face shows the editor screen rotated with the cube (upside down when the
-cube has turned half way), which is half the joke.
+One frame of a real session in a 120x40 terminal: Microsoft Edit 2.0.0 running
+inside `edit_cubed`, its screen mapped onto the faces of the cube in 24-bit
+colour. The cube spins; the top face shows the editor rotated with it (upside
+down when the cube has turned half way), which is half the joke.
 
 ## Quick start
 
@@ -138,6 +125,7 @@ tools/build_exe.py     PyInstaller single-file build
 tools/launcher.py      entry point used by the build
 .python-version        interpreter uv creates the virtual environment with (3.13)
 uv.lock                locked install set for uv (the project and the build group)
+docs/screenshot.png    README screenshot, a frame captured from a live session
 ```
 
 ## Development
